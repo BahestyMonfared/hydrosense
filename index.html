@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HydroSense — Smart Drip Irrigation for Terraced Farms</title>
+<meta name="description" content="HydroSense is an IoT closed-loop drip irrigation controller for sloped and terraced farms in Bangladesh. Explore the features and download the Android app.">
+<meta name="theme-color" content="#062f3a">
+<meta property="og:title" content="HydroSense — Smart Drip Irrigation">
+<meta property="og:description" content="Reads the soil, checks the weather and waters each zone automatically. Download the Android app.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1754976645463-df5faa0a385a?auto=format&fit=crop&w=1200&h=630&q=70">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a3e635"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
+    <linearGradient id="iconGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#65a30d"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient>
+  </defs>
+  <symbol id="logo" viewBox="0 0 40 40"><path d="M20 2.5S6.5 16.8 6.5 25.5a13.5 13.5 0 0 0 27 0C33.5 16.8 20 2.5 20 2.5z" fill="url(#logoGrad)"/><path d="M20 33V22.5M20 26.5c-4.2 0-6.4-2.6-6.4-6.3 4.2 0 6.4 2.6 6.4 6.3zM20 24.3c0-3.6 2.1-5.7 6.1-5.7 0 3.6-2.1 5.7-6.1 5.7z" fill="#fff" stroke="#fff" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="logo-c" viewBox="0 0 40 40"><path d="M20 2.5S6.5 16.8 6.5 25.5a13.5 13.5 0 0 0 27 0C33.5 16.8 20 2.5 20 2.5z" fill="url(#iconGrad)"/><path d="M20 33V22.5M20 26.5c-4.2 0-6.4-2.6-6.4-6.3 4.2 0 6.4 2.6 6.4 6.3zM20 24.3c0-3.6 2.1-5.7 6.1-5.7 0 3.6-2.1 5.7-6.1 5.7z" fill="#fff" stroke="#fff" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-android" viewBox="0 0 24 24"><path fill="currentColor" d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22A11.5 11.5 0 0 0 12 8.1c-1.75 0-3.4.37-4.92 1.04L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7S5 10 5 14.5a7 7 0 0 0 14 0C19 10 12 2.7 12 2.7z"/></symbol>
+  <symbol id="i-probe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8M10 2v13l2 6 2-6V2M3 21h4M17 21h4"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></symbol>
+  <symbol id="i-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></symbol>
+  <symbol id="i-rain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15.5A4.5 4.5 0 0 0 17.5 7h-1.2A7 7 0 1 0 4 13.6M8 15v2M8 20v1M12 17v2M12 22v.5M16 15v2M16 20v1"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 15v3M12 10v8M17 6v12"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+  <symbol id="i-offline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM9 12l2 2 4-4"/></symbol>
+  <symbol id="i-flow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8c2 0 2 2 4 2s2-2 4-2 2 2 4 2 2-2 4-2 2 2 4 2M2 15c2 0 2 2 4 2s2-2 4-2 2 2 4 2 2-2 4-2 2 2 4 2"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-lang" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h8M8 3v2M6 5c0 4 3 7 6 8M10 5c0 3-3 7-6 8M13 21l4-10 4 10M14.5 17.5h5"/></symbol>
+  <symbol id="i-signal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h.01M7 20v-4M12 20v-8M17 20V8M22 20V4"/></symbol>
+  <symbol id="i-power" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v10M18.4 6.6a9 9 0 1 1-12.8 0"/></symbol>
+  <symbol id="i-thermo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.8V4a2 2 0 0 0-4 0v10.8a4 4 0 1 0 4 0z"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+  <symbol id="i-pump" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="13" r="6"/><path d="M9 10v3l2 2M15 10h6v6h-6M3 21h12"/></symbol>
+  <symbol id="i-valve" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10h5v6H2zM17 10h5v6h-5zM7 13h10M12 13V7M8.5 5h7"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-screen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M6 21h12M6 9h6M6 12h9"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21H3zM9 21v-6h6v6"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></symbol>
+  <symbol id="i-grad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5zM6 12v5c3 2 9 2 12 0v-5"/></symbol>
+  <symbol id="i-slope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20 9 8l4 7 3-4 5 9z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 0 0 0-9h-1.3A7 7 0 1 0 6 18.3 3 3 0 0 0 7 19z"/></symbol>
+  <symbol id="sprout" viewBox="0 0 20 24" fill="currentColor"><path d="M9 24V13C3.5 13 .5 9.8.5 4.5 6 4.5 9 7.6 9 13h2c0-4.4 2.6-7.4 8.5-7.4 0 5.2-3 7.9-8.5 7.9V24z"/></symbol>
+</svg>
+
+<div id="progress"></div>
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="brand" aria-label="HydroSense home"><svg><use href="#logo"/></svg>HydroSense</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#demo">Try it</a>
+      <a href="#app">App</a>
+      <a href="#hardware">Hardware</a>
+      <a href="#team">Team</a>
+    </nav>
+    <a href="#download" class="nav-cta"><svg><use href="#i-android"/></svg>Get the app</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span></button>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="hero-bg" id="heroBg" role="img" aria-label="Green terraced rice fields on a hillside"></div>
+  <canvas id="rain" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow reveal"><span class="dot"></span>AIUB EEE Capstone 2026 · Group 11</span>
+      <h1 class="reveal" data-delay="1">Every drop,<br><span class="grad">right where the roots need it.</span></h1>
+      <p class="lead reveal" data-delay="2">HydroSense is a smart drip-irrigation controller that reads the soil, checks the weather and waters each zone on its own — built for <span class="rotator" id="rotator">terraced farms</span></p>
+      <div class="hero-actions reveal" data-delay="3">
+        <a href="#download" class="btn btn-primary"><svg><use href="#i-android"/></svg>Download for Android</a>
+        <a href="#demo" class="btn btn-ghost"><svg><use href="#i-play"/></svg>Try the live demo</a>
+      </div>
+      <div class="hero-meta reveal" data-delay="4">
+        <span><svg><use href="#i-check"/></svg>Works without internet</span>
+        <span><svg><use href="#i-check"/></svg>English &amp; <span class="bn">বাংলা</span></span>
+        <span><svg><use href="#i-check"/></svg>Solar ready</span>
+      </div>
+    </div>
+
+    <!-- live phone -->
+    <div class="reveal" data-delay="2">
+      <div class="phone" aria-label="HydroSense app dashboard preview">
+        <div class="screen">
+          <div class="app-top">
+            <small>Good morning</small>
+            <h4>My Field · 3 zones</h4>
+            <div class="app-status"><span><span class="led" id="hLed"></span><span id="hPump">Pump idle</span></span><span id="hClock">06:00</span></div>
+          </div>
+          <div class="app-body">
+            <div class="app-card">
+              <div class="row"><b>Soil moisture</b><small style="color:var(--teal);font-weight:700">LIVE</small></div>
+              <div style="margin-top:8px"><div class="row"><span>Zone A</span><b id="hA">33%</b></div><div class="mbar"><i id="hAb" style="width:66%"></i></div></div>
+              <div style="margin-top:8px"><div class="row"><span>Zone B</span><b id="hB">27%</b></div><div class="mbar"><i id="hBb" style="width:54%"></i></div></div>
+              <div style="margin-top:8px"><div class="row"><span>Zone C</span><b id="hC">30%</b></div><div class="mbar"><i id="hCb" style="width:60%"></i></div></div>
+            </div>
+            <div class="app-card"><div class="row"><span>Rain next 24 h</span><b>0.2 mm</b></div></div>
+            <div class="app-card"><div class="row"><span>Water used today</span><b id="hW">5.8 L</b></div></div>
+          </div>
+          <div class="app-nav"><span class="on"><svg><use href="#i-home"/></svg>Home</span><span><svg><use href="#i-chart"/></svg>Forecast</span><span><svg><use href="#i-bell"/></svg>Alerts</span><span><svg><use href="#i-gear"/></svg>Settings</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STATS ================= -->
+<section class="stats" id="stats">
+  <div class="wrap">
+    <div class="stats-grid reveal">
+      <div class="stat"><div class="num" data-count="3">0</div><div class="lbl">Independent zones</div></div>
+      <div class="stat"><div class="num"><span data-count="60">0</span><sup>s</sup></div><div class="lbl">Control cycle</div></div>
+      <div class="stat"><div class="num"><span data-count="5">0</span><sup>day</sup></div><div class="lbl">Water forecast</div></div>
+      <div class="stat"><div class="num" data-count="2">0</div><div class="lbl">Languages</div></div>
+      <div class="stat"><div class="num"><span data-count="71">0</span><sup>%*</sup></div><div class="lbl">Less water (simulated)</div></div>
+    </div>
+    <p class="footnote">*From FAO-56 simulation runs. Bench and field measurements are in progress.</p>
+  </div>
+</section>
+
+<!-- ================= PROBLEM ================= -->
+<section class="section" id="problem">
+  <div class="wrap split">
+    <div class="photo-stack reveal">
+      <figure class="p1"><img src="https://images.unsplash.com/photo-1558289282-647de9fdf608?auto=format&fit=crop&w=1000&q=70" alt="A farmer planting rice seedlings in a flooded field" loading="lazy"></figure>
+      <figure class="p2"><img src="https://images.unsplash.com/photo-1789983087714-af8435c85980?auto=format&fit=crop&w=800&q=70" alt="Aerial view of green terraces on a hill slope" loading="lazy"></figure>
+      <div class="badge-float"><span class="ic"><svg><use href="#i-pulse"/></svg></span><span><b>Pulse irrigation</b><small>Small doses the soil can soak up — no runoff.</small></span></div>
+    </div>
+    <div>
+      <span class="kicker reveal">The problem</span>
+      <h2 class="reveal" data-delay="1">On a slope, water runs away before it reaches the roots.</h2>
+      <p class="reveal" data-delay="2" style="color:var(--muted);margin-top:16px;font-size:1.05rem">On sloped and terraced land, heavy watering flows downhill faster than the soil can absorb it. Farmers end up guessing when to irrigate — wasting water and time, while some plots still go thirsty.</p>
+      <div class="compare">
+        <div class="compare-item bad reveal" data-delay="1"><span class="ic"><svg><use href="#i-x"/></svg></span><div><h4>Flood watering</h4><p>Water runs off the slope and carries topsoil with it.</p></div></div>
+        <div class="compare-item bad reveal" data-delay="2"><span class="ic"><svg><use href="#i-x"/></svg></span><div><h4>Fixed routines</h4><p>Watering by the clock ignores rain and what the soil actually needs.</p></div></div>
+        <div class="compare-item good reveal" data-delay="3"><span class="ic"><svg><use href="#i-check"/></svg></span><div><h4>HydroSense</h4><p>Measures every zone, waters in short pulses the soil can absorb, and holds off when rain is coming.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section class="section" id="features" style="padding-top:20px">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="kicker reveal">Features</span>
+      <h2 class="reveal" data-delay="1">Everything a field needs to water itself</h2>
+      <p class="reveal" data-delay="2">Sensors, a smart controller and a bilingual app work together in a closed loop — measure, decide, water, repeat.</p>
+    </div>
+    <div class="features-grid">
+      <article class="feature reveal"><div class="ic"><svg><use href="#i-probe"/></svg></div><h3>Soil moisture per zone</h3><p>Capacitive probes in each of three zones, read through a 16-bit ADC for precise, stable values.</p></article>
+      <article class="feature reveal" data-delay="1"><div class="ic"><svg><use href="#i-layers"/></svg></div><h3>Driest zone first</h3><p>Every cycle the controller checks all zones and waters the one that needs it most.</p></article>
+      <article class="feature reveal" data-delay="2"><div class="ic"><svg><use href="#i-pulse"/></svg></div><h3>Runoff-safe pulses</h3><p>Volume and pulse-time limits keep each dose below what the soil can soak up on a slope.</p></article>
+      <article class="feature reveal" data-delay="3"><div class="ic"><svg><use href="#i-rain"/></svg></div><h3>Rain-skip</h3><p>Checks the live weather forecast and holds off watering when rain is on the way.</p></article>
+      <article class="feature reveal"><div class="ic"><svg><use href="#i-chart"/></svg></div><h3>5-day water plan</h3><p>An FAO-56 water-balance model forecasts each zone's water demand for the next five days.</p></article>
+      <article class="feature reveal" data-delay="1"><div class="ic"><svg><use href="#i-spark"/></svg></div><h3>Learns your field</h3><p>Tunes crop and weather factors to your own soil readings over about two weeks.</p></article>
+      <article class="feature reveal" data-delay="2"><div class="ic"><svg><use href="#i-offline"/></svg></div><h3>Works offline</h3><p>The controller makes every watering decision locally. The cloud only advises — it can never loosen the safety limits.</p></article>
+      <article class="feature reveal" data-delay="3"><div class="ic"><svg><use href="#i-flow"/></svg></div><h3>Flow monitoring</h3><p>Flow sensors measure the water actually delivered to each zone, pulse by pulse.</p></article>
+      <article class="feature reveal"><div class="ic"><svg><use href="#i-sun"/></svg></div><h3>Solar powered</h3><p>Designed around a solar supply, so it can run in fields far from the grid.</p></article>
+      <article class="feature reveal" data-delay="1"><div class="ic"><svg><use href="#i-lang"/></svg></div><h3>English &amp; <span class="bn">বাংলা</span></h3><p>The whole app is available in both languages — switch with one tap.</p></article>
+      <article class="feature reveal" data-delay="2"><div class="ic"><svg><use href="#i-signal"/></svg></div><h3>Cellular link <span class="tag">In testing</span></h3><p>A GSM module for status updates where there is no Wi-Fi.</p></article>
+      <article class="feature reveal" data-delay="3"><div class="ic"><svg><use href="#i-power"/></svg></div><h3>Manual override</h3><p>A physical push button lets the farmer take control at any time.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section class="section dark" id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker reveal">How it works</span>
+      <h2 class="reveal" data-delay="1">A closed loop that runs every 60 seconds</h2>
+      <p class="reveal" data-delay="2">Four steps, repeated all day — no guesswork, no wasted water.</p>
+    </div>
+    <div class="steps">
+      <div class="step-list" id="stepList">
+        <button class="step active" data-i="0"><span class="n">1</span><h4>Sense</h4><p>Soil probes, flow sensors and a temperature &amp; humidity sensor report what's happening in every zone.</p><span class="bar"></span></button>
+        <button class="step" data-i="1"><span class="n">2</span><h4>Decide</h4><p>The ESP32 checks the weather forecast, finds the driest zone and works out a safe dose for the slope.</p><span class="bar"></span></button>
+        <button class="step" data-i="2"><span class="n">3</span><h4>Water</h4><p>The pump and that zone's valve open for a short pulse. The flow sensor confirms the water was delivered.</p><span class="bar"></span></button>
+        <button class="step" data-i="3"><span class="n">4</span><h4>Sync &amp; learn</h4><p>Readings sync to the app, and the forecast engine learns from your field to update the 5-day plan.</p><span class="bar"></span></button>
+      </div>
+      <div class="step-visual reveal" data-delay="1">
+        <img class="on" src="https://images.unsplash.com/photo-1662392559315-fb7035900d1f?auto=format&fit=crop&w=1200&q=70" alt="Seedling growing beside a drip line">
+        <img src="https://images.unsplash.com/photo-1555664424-778a1e5e1b48?auto=format&fit=crop&w=1200&q=70" alt="Electronics modules and a microcontroller board laid out" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1738598665806-7ecc32c3594c?auto=format&fit=crop&w=1200&q=70" alt="Drip irrigation pipe running through a field" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1791395183663-e65216619281?auto=format&fit=crop&w=1200&q=70" alt="A phone showing farm data in a field" loading="lazy">
+        <div class="cap"><span class="led on"></span><code id="stepCap">θA 31.2% · θB 26.8% · θC 29.4% · 29.1 °C</code></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SIMULATOR ================= -->
+<section class="section" id="demo">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="kicker reveal">Try it live</span>
+      <h2 class="reveal" data-delay="1">Run the controller yourself</h2>
+      <p class="reveal" data-delay="2">Drag the sliders to dry out a zone, switch on a rain forecast, and watch how HydroSense decides — a simplified version of the logic running on the real ESP32.</p>
+    </div>
+    <div class="sim reveal">
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Your terraced field</h3>
+          <div class="weather"><svg width="20" height="20" style="color:var(--water)"><use href="#i-rain"/></svg>Rain in forecast<button class="switch" id="rainSw" role="switch" aria-checked="false" aria-label="Rain in forecast"></button></div>
+        </div>
+        <div class="field" id="field">
+          <div class="sky-rain"></div><div class="cloud"></div>
+          <div style="position:absolute;top:14px;left:16px;display:flex;align-items:center;gap:8px;font-size:.8rem;font-weight:800;color:var(--deep)"><span class="led" id="simLed"></span><span id="simPump">Pump OFF</span></div>
+          <div class="terraces" id="terraces"></div>
+        </div>
+        <div class="zone-ctl" id="zoneCtl"></div>
+        <div class="sim-actions">
+          <button class="btn btn-dark btn-sm" id="runBtn"><svg><use href="#i-play"/></svg>Run one cycle</button>
+          <button class="btn btn-sm" id="autoBtn" style="background:var(--sand-2)"><svg><use href="#i-play"/></svg><span>Auto-run</span></button>
+          <button class="btn btn-sm" id="dryBtn" style="background:var(--sand-2)"><svg><use href="#i-sun"/></svg>Hot afternoon</button>
+        </div>
+        <div class="legend"><span><i style="background:#c9a26b"></i>Dry</span><span><i style="background:#5c3a1e"></i>Moist</span><span><i style="background:var(--water-2)"></i>Watering</span><span>Trigger: below 30% · Target: 34%</span></div>
+      </div>
+      <div class="console" aria-live="polite">
+        <div class="console-head"><i></i><i></i><i></i>hydrosense-esp32 · serial monitor</div>
+        <div id="log"></div>
+      </div>
+    </div>
+    <p class="sim-note" style="text-align:center">Illustrative demo — thresholds and volumes are simplified for the web.</p>
+  </div>
+</section>
+
+<!-- ================= FORECAST ================= -->
+<section class="section dark" id="forecast">
+  <div class="wrap forecast">
+    <div>
+      <span class="kicker reveal">Predictive water demand</span>
+      <h2 class="reveal" data-delay="1">It plans five days ahead</h2>
+      <p class="reveal muted" data-delay="2" style="font-size:1.08rem;margin-top:16px">HydroSense combines a proven agronomy model with what it learns from your field to estimate how much water each zone will need — before the soil dries out.</p>
+      <div class="layers">
+        <div class="layer reveal" data-delay="1"><span class="n">1</span><div><h4>Water-balance forecast</h4><p>A 5-day FAO-56 soil-water balance for each zone builds an advisory irrigation plan.</p></div></div>
+        <div class="layer reveal" data-delay="2"><span class="n">2</span><div><h4>Learns from your soil</h4><p>Crop coefficient, humidity sensitivity and forecast blending are tuned to your own sensor history — inside safe bounds.</p></div></div>
+        <div class="layer reveal" data-delay="3"><span class="n">3</span><div><h4>Seasonal memory</h4><p>A day-of-year demand curve built from 10 years of ERA5 climate data covers the whole season.</p></div></div>
+      </div>
+    </div>
+    <div class="reveal" data-delay="2">
+      <div class="chart-card">
+        <div class="chart-top">
+          <b>Next 5 days · Zone A</b>
+          <div class="seg" id="scen"><button class="on" data-s="dry">Dry week</button><button data-s="rainy">Rainy week</button></div>
+        </div>
+        <div class="chart" id="chart"></div>
+        <div class="days" id="days"></div>
+        <div class="chart-legend"><span><i style="background:var(--teal-2)"></i>Crop water need</span><span><i style="background:var(--water-2)"></i>Forecast rain</span><span><i style="background:var(--leaf-2)"></i>Planned irrigation</span><span style="opacity:.7">mm / day · example</span></div>
+      </div>
+      <div class="safety"><svg><use href="#i-offline"/></svg><span>The plan is advisory. The controller always uses the smaller of its own safety cap and the plan, and ignores any plan older than 36 hours.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= APP SHOWCASE ================= -->
+<section class="section" id="app">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="kicker reveal">The app</span>
+      <h2 class="reveal" data-delay="1">Your whole field, in your pocket</h2>
+      <p class="reveal" data-delay="2">Tap a feature to preview it — and switch the language to see the app in <span class="bn">বাংলা</span>.</p>
+    </div>
+    <div class="showcase">
+      <div class="show-list">
+        <button class="show-item on reveal" data-scr="0"><h4><svg><use href="#i-home"/></svg>Live dashboard</h4><p>Moisture for every zone, pump status and today's water use at a glance.</p></button>
+        <button class="show-item reveal" data-delay="1" data-scr="1"><h4><svg><use href="#i-chart"/></svg>5-day forecast</h4><p>See the planned irrigation and the rain days it will skip.</p></button>
+        <button class="show-item reveal" data-delay="2" data-scr="2"><h4><svg><use href="#i-bell"/></svg>Smart alerts</h4><p>Know when a zone was watered, skipped for rain or is running dry.</p></button>
+      </div>
+      <div class="phone-col reveal" data-delay="1">
+        <div class="phone" id="showPhone">
+          <div class="screen">
+            <!-- screen 0: dashboard -->
+            <div class="app-screen on" data-scr="0">
+              <div class="app-top"><small class="t" data-en="Good morning" data-bn="শুভ সকাল">Good morning</small><h4 class="t" data-en="My Field" data-bn="আমার জমি">My Field</h4>
+                <div class="app-status"><span><span class="led on"></span><span class="t" data-en="Controller online" data-bn="কন্ট্রোলার অনলাইন">Controller online</span></span><span>Wi-Fi</span></div></div>
+              <div class="app-body">
+                <div class="app-card"><b class="t" data-en="Soil moisture" data-bn="মাটির আর্দ্রতা">Soil moisture</b>
+                  <div style="margin-top:8px"><div class="row"><span class="t" data-en="Zone A" data-bn="জোন ক">Zone A</span><b class="t" data-en="33%" data-bn="৩৩%">33%</b></div><div class="mbar"><i style="width:66%"></i></div></div>
+                  <div style="margin-top:8px"><div class="row"><span class="t" data-en="Zone B" data-bn="জোন খ">Zone B</span><b class="t" data-en="27%" data-bn="২৭%">27%</b></div><div class="mbar"><i style="width:54%"></i></div></div>
+                  <div style="margin-top:8px"><div class="row"><span class="t" data-en="Zone C" data-bn="জোন গ">Zone C</span><b class="t" data-en="30%" data-bn="৩০%">30%</b></div><div class="mbar"><i style="width:60%"></i></div></div>
+                </div>
+                <div class="app-card"><div class="row"><span class="t" data-en="Next irrigation" data-bn="পরবর্তী সেচ">Next irrigation</span><b class="t" data-en="Zone B · 2 min" data-bn="জোন খ · ২ মিনিট">Zone B · 2 min</b></div></div>
+                <div class="app-card"><div class="row"><span class="t" data-en="Water used today" data-bn="আজ ব্যবহৃত পানি">Water used today</span><b class="t" data-en="6.4 L" data-bn="৬.৪ লিটার">6.4 L</b></div></div>
+              </div>
+            </div>
+            <!-- screen 1: forecast -->
+            <div class="app-screen" data-scr="1">
+              <div class="app-top"><small class="t" data-en="Forecast" data-bn="পূর্বাভাস">Forecast</small><h4 class="t" data-en="5-day water plan" data-bn="৫ দিনের পানির পরিকল্পনা">5-day water plan</h4>
+                <div class="app-status"><span><svg width="14" height="14" style="vertical-align:-2px;margin-right:6px"><use href="#i-rain"/></svg><span class="t" data-en="Rain expected on day 3" data-bn="৩য় দিনে বৃষ্টির সম্ভাবনা">Rain expected on day 3</span></span></div></div>
+              <div class="app-body">
+                <div class="app-card"><b class="t" data-en="Planned irrigation (L)" data-bn="পরিকল্পিত সেচ (লিটার)">Planned irrigation (L)</b>
+                  <div class="fbars">
+                    <div><i style="height:70%"></i><span class="t" data-en="D1" data-bn="১ম">D1</span></div>
+                    <div><i style="height:55%"></i><span class="t" data-en="D2" data-bn="২য়">D2</span></div>
+                    <div><i class="rainy" style="height:8%"></i><span class="t" data-en="D3" data-bn="৩য়">D3</span></div>
+                    <div><i style="height:62%"></i><span class="t" data-en="D4" data-bn="৪র্থ">D4</span></div>
+                    <div><i style="height:80%"></i><span class="t" data-en="D5" data-bn="৫ম">D5</span></div>
+                  </div>
+                </div>
+                <div class="app-card"><div class="row"><span class="t" data-en="Planned this week" data-bn="এই সপ্তাহের পরিকল্পনা">Planned this week</span><b class="t" data-en="38 L" data-bn="৩৮ লিটার">38 L</b></div></div>
+                <div class="app-card"><div class="row"><span class="t" data-en="Skipped for rain" data-bn="বৃষ্টির জন্য বাদ">Skipped for rain</span><b class="t" data-en="1 day" data-bn="১ দিন">1 day</b></div></div>
+              </div>
+            </div>
+            <!-- screen 2: alerts -->
+            <div class="app-screen" data-scr="2">
+              <div class="app-top"><small class="t" data-en="Alerts" data-bn="সতর্কতা">Alerts</small><h4 class="t" data-en="Today" data-bn="আজ">Today</h4>
+                <div class="app-status"><span class="t" data-en="4 new updates" data-bn="৪টি নতুন আপডেট">4 new updates</span></div></div>
+              <div class="app-body">
+                <div class="app-card alert"><span class="ai" style="background:#dcfce7;color:#15803d"><svg><use href="#i-check"/></svg></span><div><b class="t" data-en="Zone B watered — 1.9 L" data-bn="জোন খ-তে সেচ — ১.৯ লিটার">Zone B watered — 1.9 L</b><small class="t" data-en="10:42 AM" data-bn="সকাল ১০:৪২">10:42 AM</small></div></div>
+                <div class="app-card alert"><span class="ai" style="background:#e0f2fe;color:#0284c7"><svg><use href="#i-rain"/></svg></span><div><b class="t" data-en="Rain expected — irrigation skipped" data-bn="বৃষ্টির সম্ভাবনা — সেচ বন্ধ">Rain expected — irrigation skipped</b><small class="t" data-en="8:00 AM" data-bn="সকাল ৮:০০">8:00 AM</small></div></div>
+                <div class="app-card alert"><span class="ai" style="background:#fef3c7;color:#b45309"><svg><use href="#i-alert"/></svg></span><div><b class="t" data-en="Zone C below 30% moisture" data-bn="জোন গ-তে আর্দ্রতা ৩০%-এর নিচে">Zone C below 30% moisture</b><small class="t" data-en="Yesterday" data-bn="গতকাল">Yesterday</small></div></div>
+                <div class="app-card alert"><span class="ai" style="background:#ccfbf1;color:#0f766e"><svg><use href="#i-spark"/></svg></span><div><b class="t" data-en="Forecast plan updated" data-bn="পূর্বাভাস পরিকল্পনা হালনাগাদ">Forecast plan updated</b><small class="t" data-en="Yesterday" data-bn="গতকাল">Yesterday</small></div></div>
+              </div>
+            </div>
+            <div class="app-nav" id="showNav"><span class="on"><svg><use href="#i-home"/></svg><em class="t" style="font-style:normal" data-en="Home" data-bn="হোম">Home</em></span><span><svg><use href="#i-chart"/></svg><em class="t" style="font-style:normal" data-en="Forecast" data-bn="পূর্বাভাস">Forecast</em></span><span><svg><use href="#i-bell"/></svg><em class="t" style="font-style:normal" data-en="Alerts" data-bn="সতর্কতা">Alerts</em></span><span><svg><use href="#i-gear"/></svg><em class="t" style="font-style:normal" data-en="Settings" data-bn="সেটিংস">Settings</em></span></div>
+          </div>
+        </div>
+        <div class="lang-toggle">Language <div class="seg" id="langSeg"><button class="on" data-l="en">English</button><button data-l="bn" class="bn">বাংলা</button></div></div>
+      </div>
+      <div class="show-list">
+        <div class="show-item reveal" data-delay="1"><h4><svg><use href="#i-lang"/></svg>Fully bilingual</h4><p>Every screen in English and <span class="bn">বাংলা</span>, switchable in one tap.</p></div>
+        <div class="show-item reveal" data-delay="2"><h4><svg><use href="#i-cloud"/></svg>Weather built in</h4><p>Live forecast for your field's location, used for rain-skip and planning.</p></div>
+        <div class="show-item reveal" data-delay="3"><h4><svg><use href="#i-db"/></svg>Always in sync</h4><p>Readings sync through the cloud, so the app shows the latest from your field.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BAND ================= -->
+<section class="band">
+  <div class="band-bg" id="bandBg"></div>
+  <div class="wrap reveal">
+    <blockquote>Small pulses. Deep roots.<br>No runoff.</blockquote>
+    <cite>The idea behind HydroSense</cite>
+  </div>
+</section>
+
+<!-- ================= HARDWARE ================= -->
+<section class="section" id="hardware">
+  <div class="wrap">
+    <div class="hw-photo reveal">
+      <img src="https://images.unsplash.com/photo-1517420704952-d9f39e95b43e?auto=format&fit=crop&w=1800&q=70" alt="Electronics prototyping bench with circuit boards and a multimeter" loading="lazy">
+      <div class="txt"><span class="kicker" style="color:var(--leaf-2)">Hardware</span><h3>Built on affordable, repairable hardware</h3><p>An ESP32 microcontroller, precise sensors and a 12 V pump — tap any part below to see what it does.</p></div>
+    </div>
+
+    <div class="arch">
+      <div class="arch-col">
+        <h5>Inputs</h5>
+        <button class="node reveal" data-n="probe"><span class="ni"><svg><use href="#i-probe"/></svg></span><span>Soil moisture probes<small>Capacitive · ×3</small></span></button>
+        <button class="node reveal" data-delay="1" data-n="flow"><span class="ni"><svg><use href="#i-flow"/></svg></span><span>Flow sensors<small>Hall-effect · ×3</small></span></button>
+        <button class="node reveal" data-delay="2" data-n="dht"><span class="ni"><svg><use href="#i-thermo"/></svg></span><span>Temperature &amp; humidity<small>DHT22 · ×1</small></span></button>
+        <button class="node reveal" data-delay="3" data-n="btn"><span class="ni"><svg><use href="#i-power"/></svg></span><span>Manual override<small>Push button</small></span></button>
+        <button class="node reveal" data-delay="4" data-n="solar"><span class="ni"><svg><use href="#i-sun"/></svg></span><span>Solar supply<small>Off-grid power</small></span></button>
+      </div>
+      <div class="brain reveal" data-delay="1">
+        <div class="flow-line"></div>
+        <button class="chip on" data-n="esp"><svg width="34" height="34" style="margin-bottom:6px;color:var(--leaf-2)"><use href="#i-chip"/></svg><b>ESP32</b><small>+ ADS1115 16-bit ADC</small><small>60 s control loop</small></button>
+        <div class="flow-line"></div>
+      </div>
+      <div class="arch-col">
+        <h5>Outputs</h5>
+        <button class="node reveal" data-n="pump"><span class="ni"><svg><use href="#i-pump"/></svg></span><span>12 V diaphragm pump<small>MOSFET PWM + relay enable</small></span></button>
+        <button class="node reveal" data-delay="1" data-n="valve"><span class="ni"><svg><use href="#i-valve"/></svg></span><span>Zone valves<small>×3 · drip emitters</small></span></button>
+        <button class="node reveal" data-delay="2" data-n="lcd"><span class="ni"><svg><use href="#i-screen"/></svg></span><span>On-site display<small>LCD status screen</small></span></button>
+        <button class="node reveal" data-delay="3" data-n="gsm"><span class="ni"><svg><use href="#i-signal"/></svg></span><span>GSM module<small>Cellular link · in testing</small></span></button>
+      </div>
+    </div>
+    <div class="cloud-row">
+      <h5>Cloud &amp; app (advisory only)</h5>
+      <button class="node reveal" data-n="fb"><span class="ni"><svg><use href="#i-db"/></svg></span><span>Firebase<small>Realtime database</small></span></button>
+      <button class="node reveal" data-delay="1" data-n="meteo"><span class="ni"><svg><use href="#i-cloud"/></svg></span><span>Open-Meteo<small>Weather forecast</small></span></button>
+      <button class="node reveal" data-delay="2" data-n="app"><span class="ni"><svg><use href="#i-phone"/></svg></span><span>HydroSense app<small>Android · EN / বাংলা</small></span></button>
+    </div>
+    <div class="info-panel" id="info" aria-live="polite"><span class="ni"><svg id="infoIc"><use href="#i-chip"/></svg></span><div><h4 id="infoT">ESP32 controller</h4><p id="infoP"></p></div></div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section class="section" id="gallery" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker reveal">Where it belongs</span>
+      <h2 class="reveal" data-delay="1">Made for the farms of Bangladesh</h2>
+    </div>
+    <div class="gallery">
+      <figure class="reveal" tabindex="0"><img src="https://images.unsplash.com/photo-1642832520839-a30ac9bcadd9?auto=format&fit=crop&w=1200&q=70" alt="A small hut in the middle of a green rice field" loading="lazy"><figcaption>Smallholder fields — the farms HydroSense is built for</figcaption></figure>
+      <figure class="reveal" data-delay="1" tabindex="0"><img src="https://images.unsplash.com/photo-1752775312083-1cefe2f93358?auto=format&fit=crop&w=700&q=70" alt="Young tomato plant growing beside a drip line" loading="lazy"><figcaption>Young plants on a drip line</figcaption></figure>
+      <figure class="reveal" data-delay="2" tabindex="0"><img src="https://images.unsplash.com/photo-1610797145210-42a1a511ba4c?auto=format&fit=crop&w=700&q=70" alt="A water droplet on a green leaf" loading="lazy"><figcaption>Water only where it counts</figcaption></figure>
+      <figure class="reveal" data-delay="3" tabindex="0"><img src="https://images.unsplash.com/photo-1471194402529-8e0f5a675de6?auto=format&fit=crop&w=700&q=70" alt="Tomatoes ripening on the vine" loading="lazy"><figcaption>Tomato — the reference crop in our water model</figcaption></figure>
+      <figure class="reveal" data-delay="1" tabindex="0"><img src="https://images.unsplash.com/photo-1577624060070-ca1afe89ddad?auto=format&fit=crop&w=700&q=70" alt="Yellow mustard fields stretching to the horizon" loading="lazy"><figcaption>Season after season</figcaption></figure>
+      <figure class="reveal" data-delay="2" tabindex="0"><img src="https://images.unsplash.com/photo-1776168024375-980245306805?auto=format&fit=crop&w=1200&q=70" alt="Terraced fields on a mountainside under a clear sky" loading="lazy"><figcaption>Terraced slopes — where runoff is the real enemy</figcaption></figure>
+      <figure class="reveal" data-delay="3" tabindex="0"><img src="https://images.unsplash.com/photo-1748432171507-c1d62fe2e859?auto=format&fit=crop&w=700&q=70" alt="Seedlings in a garden bed with drip irrigation tubing" loading="lazy"><figcaption>Drip irrigation up close</figcaption></figure>
+    </div>
+    <p class="footnote" style="text-align:left">Illustrative photos from Unsplash.</p>
+  </div>
+</section>
+
+<!-- ================= DOWNLOAD ================= -->
+<section class="section download" id="download">
+  <div class="wrap dl-card">
+    <div>
+      <span class="kicker reveal" style="color:var(--leaf-2)">Download</span>
+      <h2 class="reveal" data-delay="1">Get the HydroSense app</h2>
+      <p class="reveal" data-delay="2" style="color:rgba(255,255,255,.8);margin-top:14px;font-size:1.05rem">Free Android app for your HydroSense controller. Install it straight from this page — no Play Store needed.</p>
+      <div class="app-id reveal" data-delay="2">
+        <div class="app-icon"><svg><use href="#logo-c"/></svg></div>
+        <div><h3>HydroSense</h3><small>bd.edu.aiub.hydrosense</small></div>
+      </div>
+      <div class="dl-meta reveal" data-delay="3">
+        <span><svg width="14" height="14" style="vertical-align:-2px;margin-right:4px"><use href="#i-android"/></svg>Android</span>
+        <span id="relVer">Latest release</span>
+        <span id="relSize">APK</span>
+        <span>English · <span class="bn">বাংলা</span></span>
+        <span id="relDl" hidden></span>
+      </div>
+      <div class="reveal" data-delay="3" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+        <a class="btn btn-primary dl-btn" id="dlBtn" href="https://github.com/BahestyMonfared/hydrosense/releases/latest/download/HydroSense-native-release.apk" download><svg><use href="#i-download"/></svg>Download APK <span class="sz" id="dlSz"></span></a>
+        <a class="btn btn-ghost btn-sm" href="https://github.com/BahestyMonfared/hydrosense/releases" target="_blank" rel="noopener">All releases</a>
+      </div>
+      <div class="install">
+        <div class="reveal"><b>1</b><p>Tap <strong>Download APK</strong> and open the file when it finishes.</p></div>
+        <div class="reveal" data-delay="1"><b>2</b><p>If Android asks, allow your browser to <strong>install unknown apps</strong>.</p></div>
+        <div class="reveal" data-delay="2"><b>3</b><p>Tap <strong>Install</strong>, then open HydroSense.</p></div>
+      </div>
+      <p class="dl-note">Only download HydroSense from this page. The app's source code is not published.</p>
+    </div>
+    <div class="reveal" data-delay="2">
+      <div class="qr-card">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45" role="img" aria-label="QR code to download the HydroSense APK" shape-rendering="crispEdges" class="segno"><path class="qrline" stroke="#0b3b4a" d="M2 2.5h7m2 0h3m3 0h9m4 0h5m1 0h7m-41 1h1m5 0h1m2 0h4m1 0h4m2 0h2m2 0h1m2 0h1m4 0h1m1 0h1m5 0h1m-41 1h1m1 0h3m1 0h1m1 0h5m2 0h5m1 0h1m2 0h1m1 0h3m2 0h2m1 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h3m1 0h3m7 0h5m1 0h2m1 0h1m2 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m5 0h1m3 0h3m2 0h2m1 0h1m1 0h1m2 0h2m1 0h1m1 0h3m1 0h1m-41 1h1m5 0h1m1 0h2m2 0h3m1 0h3m1 0h1m1 0h1m2 0h1m1 0h3m2 0h1m1 0h1m5 0h1m-41 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-33 1h1m2 0h2m7 0h3m5 0h1m2 0h2m-33 1h1m1 0h5m3 0h1m3 0h1m2 0h1m2 0h3m1 0h2m3 0h1m1 0h1m2 0h5m-38 1h3m8 0h1m1 0h1m1 0h1m2 0h2m2 0h2m3 0h9m1 0h3m-41 1h1m1 0h5m2 0h2m1 0h2m1 0h1m2 0h1m1 0h1m1 0h1m2 0h1m1 0h2m1 0h1m1 0h1m3 0h1m2 0h1m-37 1h1m3 0h1m2 0h1m2 0h4m3 0h3m3 0h3m1 0h4m1 0h3m-35 1h4m4 0h1m2 0h2m1 0h1m2 0h1m1 0h2m1 0h3m1 0h1m1 0h1m3 0h1m1 0h2m-39 1h1m7 0h2m2 0h1m1 0h3m5 0h2m1 0h1m2 0h1m2 0h1m1 0h8m-39 1h5m1 0h1m1 0h1m1 0h2m2 0h1m3 0h2m3 0h4m3 0h2m1 0h5m-40 1h1m2 0h3m1 0h2m5 0h3m4 0h2m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h2m2 0h1m-40 1h2m3 0h1m1 0h5m1 0h1m1 0h2m2 0h1m1 0h1m1 0h4m1 0h1m3 0h1m1 0h1m2 0h2m-39 1h2m1 0h2m7 0h1m1 0h1m2 0h1m1 0h1m7 0h1m1 0h2m2 0h7m-40 1h2m1 0h1m1 0h1m1 0h2m1 0h1m3 0h2m1 0h1m1 0h1m4 0h1m1 0h1m1 0h2m2 0h1m2 0h3m-38 1h1m6 0h1m1 0h1m2 0h4m2 0h5m2 0h1m1 0h1m1 0h1m1 0h3m1 0h2m-38 1h1m2 0h1m2 0h1m1 0h2m2 0h1m1 0h3m1 0h2m1 0h1m1 0h4m2 0h1m5 0h1m2 0h1m1 0h1m-38 1h1m1 0h1m2 0h3m1 0h1m2 0h1m3 0h3m1 0h1m1 0h1m2 0h4m1 0h8m-40 1h7m1 0h1m3 0h3m9 0h3m2 0h1m4 0h3m-38 1h3m5 0h1m2 0h1m3 0h1m2 0h1m1 0h2m1 0h2m7 0h1m3 0h2m1 0h1m-40 1h1m1 0h3m1 0h1m4 0h2m1 0h1m1 0h2m1 0h1m2 0h1m1 0h6m5 0h1m2 0h1m-39 1h1m1 0h1m2 0h1m1 0h1m3 0h1m1 0h1m1 0h1m3 0h3m1 0h1m4 0h2m1 0h1m2 0h4m1 0h2m-41 1h2m2 0h4m1 0h2m1 0h1m4 0h2m7 0h2m2 0h1m1 0h5m-36 1h3m5 0h2m1 0h5m4 0h1m1 0h1m2 0h2m3 0h2m3 0h2m2 0h1m-41 1h1m2 0h1m2 0h1m3 0h1m1 0h1m4 0h1m1 0h1m2 0h5m2 0h1m1 0h1m5 0h3m-40 1h4m3 0h1m2 0h1m6 0h2m1 0h2m1 0h1m4 0h5m1 0h5m1 0h1m-41 1h1m1 0h1m1 0h5m2 0h1m2 0h2m1 0h1m1 0h1m1 0h2m1 0h1m2 0h1m1 0h1m3 0h2m3 0h1m-39 1h1m2 0h1m6 0h1m5 0h1m1 0h4m1 0h1m2 0h3m2 0h7m-38 1h1m2 0h1m2 0h2m4 0h6m1 0h1m2 0h5m2 0h1m2 0h5m1 0h1m-31 1h1m4 0h1m1 0h1m1 0h1m1 0h6m3 0h1m2 0h2m3 0h4m-40 1h7m2 0h1m5 0h1m1 0h1m3 0h1m2 0h1m1 0h3m2 0h2m1 0h1m1 0h1m-37 1h1m5 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h3m1 0h1m4 0h1m1 0h1m2 0h2m3 0h2m-38 1h1m1 0h3m1 0h1m1 0h1m1 0h4m1 0h2m4 0h1m3 0h1m1 0h3m2 0h5m1 0h3m-41 1h1m1 0h3m1 0h1m1 0h2m6 0h1m1 0h4m1 0h1m4 0h1m1 0h4m1 0h1m1 0h4m-41 1h1m1 0h3m1 0h1m1 0h2m3 0h3m4 0h2m2 0h2m1 0h1m5 0h4m1 0h1m-39 1h1m5 0h1m2 0h1m3 0h1m1 0h1m2 0h1m1 0h4m2 0h3m1 0h1m1 0h1m3 0h2m1 0h1m-40 1h7m1 0h2m2 0h1m1 0h1m1 0h1m1 0h1m3 0h6m1 0h1m1 0h1m3 0h2m1 0h1"/></svg>
+        <b>Scan to download</b>
+        <small>Point your phone's camera here to get the APK directly.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="section-head center"><span class="kicker reveal">FAQ</span><h2 class="reveal" data-delay="1">Questions, answered</h2></div>
+    <div class="faq">
+      <details class="reveal"><summary>What is HydroSense?</summary><p>An IoT-based closed-loop drip irrigation controller for sloped and terraced smallholder farms in Bangladesh. It is a final-year capstone project of the Department of EEE at American International University–Bangladesh (AIUB).</p></details>
+      <details class="reveal"><summary>Does it need internet to water my crops?</summary><p>No. The ESP32 controller makes every watering decision on its own. The internet adds weather forecasts, cloud sync and the app — helpful, but never required for safe operation.</p></details>
+      <details class="reveal"><summary>Why is the app an APK instead of on the Play Store?</summary><p>HydroSense is a university project, so we share the app directly from this page. The first time you install, Android will ask you to allow installs from your browser.</p></details>
+      <details class="reveal"><summary>Is the source code available?</summary><p>No. This website introduces the project and its features. The source code is kept private.</p></details>
+      <details class="reveal"><summary>Is the 71% water saving measured in a real field?</summary><p>Not yet. That figure comes from FAO-56 simulation runs. Bench and field tests are in progress, and measured results will be shared here when they're ready.</p></details>
+      <details class="reveal"><summary>Does it work on iPhone?</summary><p>The APK is for Android phones only.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TEAM ================= -->
+<section class="section" id="team" style="padding-top:20px">
+  <div class="wrap">
+    <div class="section-head center"><span class="kicker reveal">The team</span><h2 class="reveal" data-delay="1">Group 11 · Department of EEE, AIUB</h2></div>
+    <div class="team">
+      <div class="member reveal"><div class="avatar">BM</div><h4>Bahesty Monfared</h4><small>Team member</small></div>
+      <div class="member reveal" data-delay="1"><div class="avatar">SP</div><h4>Sufi MD Fardin Priyo</h4><small>Team member</small></div>
+      <div class="member reveal" data-delay="2"><div class="avatar">SR</div><h4>SM Mominur Rahman</h4><small>Team member</small></div>
+      <div class="member reveal" data-delay="3"><div class="avatar">SN</div><h4>Sahriar Nazim Nehal</h4><small>Team member</small></div>
+    </div>
+    <div class="supervisor reveal"><svg><use href="#i-grad"/></svg>Supervised by Associate Professor Rethwan Faiz, Department of EEE, AIUB</div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div style="max-width:360px">
+        <a href="#top" class="brand"><svg><use href="#logo"/></svg>HydroSense</a>
+        <p>Smart closed-loop drip irrigation for Bangladesh's sloped and terraced farms.</p>
+      </div>
+      <div class="foot-links">
+        <a href="#features">Features</a><a href="#demo">Live demo</a><a href="#app">App</a><a href="#hardware">Hardware</a><a href="#download">Download</a>
+        <a href="mailto:bahestymonfared@gmail.com"><svg width="16" height="16" style="vertical-align:-3px;margin-right:4px"><use href="#i-mail"/></svg>Contact</a>
+      </div>
+    </div>
+    <div class="copy"><span>© <span id="yr">2026</span> HydroSense · Group 11, Department of EEE, American International University–Bangladesh</span><span>Photos: Unsplash</span></div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="Back to top"><svg><use href="#i-up"/></svg></button>
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Photo viewer"><img alt=""><p></p></div>
+
+<script src="app.js"></script>
+</body>
+</html>
