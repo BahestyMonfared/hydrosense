@@ -132,24 +132,24 @@
   requestAnimationFrame(draw);
 
   /* ---------- hero phone live data ---------- */
-  var hz = { A: 33, B: 27.4, C: 30.2 }, hMin = 360, hWater = 5.8, hRun = 0;
+  var hz = { A: 33, B: 27.4 }, hMin = 360, hWater = 5.8, hRun = 0;
   function hTick() {
     hMin++;
     var hh = Math.floor(hMin / 60) % 24, mm = hMin % 60;
     $('#hClock').textContent = (hh < 10 ? '0' : '') + hh + ':' + (mm < 10 ? '0' : '') + mm;
-    ['A', 'B', 'C'].forEach(function (k) { hz[k] = Math.max(22, hz[k] - (0.15 + Math.random() * 0.25)); });
+    ['A', 'B'].forEach(function (k) { hz[k] = Math.max(22, hz[k] - (0.15 + Math.random() * 0.25)); });
     if (hRun > 0) {
-      hz[hRun] += 1.6; hWater += 0.6; hRun = hz[hRun] >= 34 ? 0 : hRun;
+      hz[hRun] += 1.6; hWater += 0.6; hRun = hz[hRun] >= 34.5 ? 0 : hRun;
     } else {
       var driest = Object.keys(hz).sort(function (a, b) { return hz[a] - hz[b]; })[0];
       if (hz[driest] < 30) hRun = driest;
     }
-    ['A', 'B', 'C'].forEach(function (k) {
+    ['A', 'B'].forEach(function (k) {
       $('#h' + k).textContent = hz[k].toFixed(1) + '%';
       $('#h' + k + 'b').style.width = Math.min(100, (hz[k] / 40) * 100) + '%';
     });
     $('#hLed').classList.toggle('on', !!hRun);
-    $('#hPump').textContent = hRun ? 'Watering zone ' + hRun : 'Pump idle';
+    $('#hPump').textContent = hRun ? 'Watering zone ' + (hRun === 'A' ? 1 : 2) : 'Pump idle';
     $('#hW').textContent = hWater.toFixed(1) + ' L';
   }
   setInterval(function () { if (heroOn) hTick(); }, 1400);
@@ -170,8 +170,8 @@
   /* ---------- how it works steps ---------- */
   var steps = $$('.step'), imgs = $$('.step-visual img'), cap = $('#stepCap'), si = 0, stTimer;
   var caps = [
-    'θA 31.2% · θB 26.8% · θC 29.4% · 29.1 °C',
-    'rain 0.0 mm → zone B selected · dose capped',
+    'θ1 31.2% · θ2 26.8% · 29.1 °C',
+    'rain 0.0 mm → zone 2 selected · dose capped',
     'valve B open · pulse 25 s · 1.9 L delivered ✓',
     'synced · 5-day plan updated · valid 36 h'
   ];
@@ -192,8 +192,8 @@
   howObs.observe($('#how'));
 
   /* ---------- simulator ---------- */
-  var LOW = 30, TARGET = 34, MAXPULSE = 2.5;
-  var zones = [{ id: 'A', m: 33.0 }, { id: 'B', m: 26.0 }, { id: 'C', m: 29.0 }];
+  var LOW = 30, TARGET = 34.5, MAXPULSE = 2.5;
+  var zones = [{ id: '1', m: 33.0 }, { id: '2', m: 26.0 }];
   var rain = false, busy = false, auto = null, clock = 360, cycle = 0;
   var terr = $('#terraces'), ctl = $('#zoneCtl'), logEl = $('#log'), field = $('#field');
   var sproutSvg = '<svg viewBox="0 0 20 24"><use href="#sprout"/></svg>';
@@ -235,9 +235,9 @@
   function runCycle() {
     if (busy) return;
     clock++; cycle++;
-    log('cycle ' + cycle + ' · read A ' + zones[0].m.toFixed(1) + '%  B ' + zones[1].m.toFixed(1) + '%  C ' + zones[2].m.toFixed(1) + '%', 'info');
+    log('cycle ' + cycle + ' · read zone 1 ' + zones[0].m.toFixed(1) + '%  zone 2 ' + zones[1].m.toFixed(1) + '%', 'info');
     if (rain) {
-      log('forecast: 6.2 mm rain in next 24 h → rain-skip, pump stays OFF', 'warn');
+      log('forecast: 6.2 mm rain in next 12 h (≥ 5 mm) → rain-skip, pump stays OFF', 'warn');
       paint(); return;
     }
     var need = zones.filter(function (z) { return z.m < LOW; });
@@ -286,8 +286,8 @@
     log(rain ? 'weather update: rain expected' : 'weather update: clear skies', 'info');
   });
   paint();
-  log('HydroSense controller ready · 3 zones · 60 s cycle', 'ok');
-  log('thresholds: trigger < ' + LOW + '%, target ' + TARGET + '%', 'info');
+  log('HydroSense controller ready · 2 zones · 60 s cycle', 'ok');
+  log('thresholds: start < ' + LOW + '%, stop at ' + TARGET + '%', 'info');
   log('press “Run one cycle” or “Auto-run” ▶', '');
   // auto-start once visible
   var simObs = new IntersectionObserver(function (e) {
@@ -366,15 +366,15 @@
   /* ---------- hardware info ---------- */
   var info = {
     esp:   ['i-chip', 'ESP32 controller', 'The brain of the system. It runs a 60-second control loop, picks the driest zone, enforces volume and pulse-time caps, and makes every watering decision locally — even with no internet. An external ADS1115 16-bit ADC reads the analog sensors, because the ESP32’s own ADC2 is unavailable while Wi-Fi is running.'],
-    probe: ['i-probe', 'Capacitive soil moisture probes', 'One probe per zone. Capacitive sensing avoids the corrosion of bare-metal probes, and readings go through the 16-bit ADC for fine resolution.'],
-    flow:  ['i-flow', 'Hall-effect flow sensors', 'One per zone. They count the water actually delivered, so the controller knows each pulse really reached the roots.'],
+    probe: ['i-probe', 'Capacitive soil moisture probes', 'One probe per zone, plus a mid-slope probe for reporting. Capacitive sensing avoids the corrosion of bare-metal probes, and readings go through the 16-bit ADC. Each probe is calibrated in its own soil.'],
+    flow:  ['i-flow', 'Hall-effect flow sensors', 'One YF-S201 after each valve. They count the water actually delivered and compare it with the zone’s own baseline, so a clog or a leak raises an alarm.'],
     dht:   ['i-thermo', 'DHT22 temperature & humidity', 'A single sensor for the whole site is enough — reference evapotranspiration (ET₀) is a site-level quantity, used for the water-demand model.'],
     btn:   ['i-power', 'Manual override', 'A momentary push button gives the farmer direct control at the controller box whenever it’s needed.'],
     solar: ['i-sun', 'Solar supply', 'The prototype is designed around a solar panel so the controller can run in fields away from the grid.'],
     pump:  ['i-pump', '12 V diaphragm pump', 'Driven by a low-side MOSFET with PWM, plus a relay in series as a hardware enable — two independent ways to make sure the pump is off when it should be.'],
-    valve: ['i-valve', 'Zone valves & drip emitters', 'Three independently switched valves feed pressure-compensating drip emitters, so plants get an even flow even on a slope.'],
+    valve: ['i-valve', 'Zone valves & drip emitters', 'Two independently switched valves, one per zone, each feeding a drip line of ten pressure-compensating emitters, so plants get an even flow even on a slope.'],
     lcd:   ['i-screen', 'On-site display', 'Shows moisture, pump state and alerts right at the controller box — no phone needed.'],
-    gsm:   ['i-signal', 'GSM module', 'Cellular link for fields without Wi-Fi. Currently being tested with a SIM800L 2G module, with a 4G module as the fallback option.'],
+    gsm:   ['i-signal', '4G pocket router', 'Since Rev E the SIM800L is gone: the 2G module could not reach Firebase over modern TLS. A 4G pocket router, powered from the 5 V rail, gives the ESP32 a Wi-Fi link, and the ESP32 checks every server certificate itself.'],
     fb:    ['i-db', 'Firebase Realtime Database', 'Syncs live readings and history between the controller and the app.'],
     meteo: ['i-cloud', 'Open-Meteo weather', 'Free weather forecasts used for rain-skip and for the 5-day water-demand plan.'],
     app:   ['i-phone', 'HydroSense app', 'Bilingual Android app for watching zones, forecasts and alerts. It advises — the controller always decides.']

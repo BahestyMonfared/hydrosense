@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -75,6 +75,8 @@
     <nav class="nav-links" id="navLinks">
       <a href="#features">Features</a>
       <a href="#how">How it works</a>
+      <a href="#prototype">Prototype</a>
+      <a href="#results">Results</a>
       <a href="#demo">Try it</a>
       <a href="#app">App</a>
       <a href="#hardware">Hardware</a>
@@ -111,17 +113,16 @@
         <div class="screen">
           <div class="app-top">
             <small>Good morning</small>
-            <h4>My Field · 3 zones</h4>
+            <h4>My Field · 2 zones</h4>
             <div class="app-status"><span><span class="led" id="hLed"></span><span id="hPump">Pump idle</span></span><span id="hClock">06:00</span></div>
           </div>
           <div class="app-body">
             <div class="app-card">
               <div class="row"><b>Soil moisture</b><small style="color:var(--teal);font-weight:700">LIVE</small></div>
-              <div style="margin-top:8px"><div class="row"><span>Zone A</span><b id="hA">33%</b></div><div class="mbar"><i id="hAb" style="width:66%"></i></div></div>
-              <div style="margin-top:8px"><div class="row"><span>Zone B</span><b id="hB">27%</b></div><div class="mbar"><i id="hBb" style="width:54%"></i></div></div>
-              <div style="margin-top:8px"><div class="row"><span>Zone C</span><b id="hC">30%</b></div><div class="mbar"><i id="hCb" style="width:60%"></i></div></div>
+              <div style="margin-top:8px"><div class="row"><span>Zone 1 · top</span><b id="hA">33%</b></div><div class="mbar"><i id="hAb" style="width:66%"></i></div></div>
+              <div style="margin-top:8px"><div class="row"><span>Zone 2 · bottom</span><b id="hB">27%</b></div><div class="mbar"><i id="hBb" style="width:54%"></i></div></div>
             </div>
-            <div class="app-card"><div class="row"><span>Rain next 24 h</span><b>0.2 mm</b></div></div>
+            <div class="app-card"><div class="row"><span>Rain next 12 h</span><b>0.2 mm</b></div></div>
             <div class="app-card"><div class="row"><span>Water used today</span><b id="hW">5.8 L</b></div></div>
           </div>
           <div class="app-nav"><span class="on"><svg><use href="#i-home"/></svg>Home</span><span><svg><use href="#i-chart"/></svg>Forecast</span><span><svg><use href="#i-bell"/></svg>Alerts</span><span><svg><use href="#i-gear"/></svg>Settings</span></div>
@@ -135,13 +136,13 @@
 <section class="stats" id="stats">
   <div class="wrap">
     <div class="stats-grid reveal">
-      <div class="stat"><div class="num" data-count="3">0</div><div class="lbl">Independent zones</div></div>
+      <div class="stat"><div class="num" data-count="2">0</div><div class="lbl">Independent zones</div></div>
       <div class="stat"><div class="num"><span data-count="60">0</span><sup>s</sup></div><div class="lbl">Control cycle</div></div>
       <div class="stat"><div class="num"><span data-count="5">0</span><sup>day</sup></div><div class="lbl">Water forecast</div></div>
       <div class="stat"><div class="num" data-count="2">0</div><div class="lbl">Languages</div></div>
-      <div class="stat"><div class="num"><span data-count="71">0</span><sup>%*</sup></div><div class="lbl">Less water (simulated)</div></div>
+      <div class="stat"><div class="num"><span data-count="22">0</span><sup>%*</sup></div><div class="lbl">Less water than a timer (simulated)</div></div>
     </div>
-    <p class="footnote">*From FAO-56 simulation runs. Bench and field measurements are in progress.</p>
+    <p class="footnote">*Simulated over 30 days against a 30-minute timer sized to the crop’s demand (model and the real firmware in the loop). The prototype is built; a field trial is next.</p>
   </div>
 </section>
 
@@ -175,17 +176,17 @@
       <p class="reveal" data-delay="2">Sensors, a smart controller and a bilingual app work together in a closed loop — measure, decide, water, repeat.</p>
     </div>
     <div class="features-grid">
-      <article class="feature reveal"><div class="ic"><svg><use href="#i-probe"/></svg></div><h3>Soil moisture per zone</h3><p>Capacitive probes in each of three zones, read through a 16-bit ADC for precise, stable values.</p></article>
+      <article class="feature reveal"><div class="ic"><svg><use href="#i-probe"/></svg></div><h3>Soil moisture per zone</h3><p>A capacitive probe in each zone, read through a 16-bit ADC for precise, stable values.</p></article>
       <article class="feature reveal" data-delay="1"><div class="ic"><svg><use href="#i-layers"/></svg></div><h3>Driest zone first</h3><p>Every cycle the controller checks all zones and waters the one that needs it most.</p></article>
       <article class="feature reveal" data-delay="2"><div class="ic"><svg><use href="#i-pulse"/></svg></div><h3>Runoff-safe pulses</h3><p>Volume and pulse-time limits keep each dose below what the soil can soak up on a slope.</p></article>
       <article class="feature reveal" data-delay="3"><div class="ic"><svg><use href="#i-rain"/></svg></div><h3>Rain-skip</h3><p>Checks the live weather forecast and holds off watering when rain is on the way.</p></article>
       <article class="feature reveal"><div class="ic"><svg><use href="#i-chart"/></svg></div><h3>5-day water plan</h3><p>An FAO-56 water-balance model forecasts each zone's water demand for the next five days.</p></article>
       <article class="feature reveal" data-delay="1"><div class="ic"><svg><use href="#i-spark"/></svg></div><h3>Learns your field</h3><p>Tunes crop and weather factors to your own soil readings over about two weeks.</p></article>
       <article class="feature reveal" data-delay="2"><div class="ic"><svg><use href="#i-offline"/></svg></div><h3>Works offline</h3><p>The controller makes every watering decision locally. The cloud only advises — it can never loosen the safety limits.</p></article>
-      <article class="feature reveal" data-delay="3"><div class="ic"><svg><use href="#i-flow"/></svg></div><h3>Flow monitoring</h3><p>Flow sensors measure the water actually delivered to each zone, pulse by pulse.</p></article>
-      <article class="feature reveal"><div class="ic"><svg><use href="#i-sun"/></svg></div><h3>Solar powered</h3><p>Designed around a solar supply, so it can run in fields far from the grid.</p></article>
+      <article class="feature reveal" data-delay="3"><div class="ic"><svg><use href="#i-flow"/></svg></div><h3>Flow monitoring</h3><p>A flow sensor after each valve checks the water delivered against that zone’s own baseline, so clogs and leaks raise an alarm.</p></article>
+      <article class="feature reveal"><div class="ic"><svg><use href="#i-sun"/></svg></div><h3>Solar powered</h3><p>A solar panel and battery run the whole system, so it works in fields far from the grid.</p></article>
       <article class="feature reveal" data-delay="1"><div class="ic"><svg><use href="#i-lang"/></svg></div><h3>English &amp; <span class="bn">বাংলা</span></h3><p>The whole app is available in both languages — switch with one tap.</p></article>
-      <article class="feature reveal" data-delay="2"><div class="ic"><svg><use href="#i-signal"/></svg></div><h3>Cellular link <span class="tag">In testing</span></h3><p>A GSM module for status updates where there is no Wi-Fi.</p></article>
+      <article class="feature reveal" data-delay="2"><div class="ic"><svg><use href="#i-signal"/></svg></div><h3>4G link <span class="tag ok">Working</span></h3><p>The ESP32 joins a 4G pocket router over Wi-Fi and talks to the cloud over encrypted TLS — no SIM module on the board.</p></article>
       <article class="feature reveal" data-delay="3"><div class="ic"><svg><use href="#i-power"/></svg></div><h3>Manual override</h3><p>A physical push button lets the farmer take control at any time.</p></article>
     </div>
   </div>
@@ -242,7 +243,7 @@
           <button class="btn btn-sm" id="autoBtn" style="background:var(--sand-2)"><svg><use href="#i-play"/></svg><span>Auto-run</span></button>
           <button class="btn btn-sm" id="dryBtn" style="background:var(--sand-2)"><svg><use href="#i-sun"/></svg>Hot afternoon</button>
         </div>
-        <div class="legend"><span><i style="background:#c9a26b"></i>Dry</span><span><i style="background:#5c3a1e"></i>Moist</span><span><i style="background:var(--water-2)"></i>Watering</span><span>Trigger: below 30% · Target: 34%</span></div>
+        <div class="legend"><span><i style="background:#c9a26b"></i>Dry</span><span><i style="background:#5c3a1e"></i>Moist</span><span><i style="background:var(--water-2)"></i>Watering</span><span>Start: below 30% · Stop: 34.5%</span></div>
       </div>
       <div class="console" aria-live="polite">
         <div class="console-head"><i></i><i></i><i></i>hydrosense-esp32 · serial monitor</div>
@@ -269,7 +270,7 @@
     <div class="reveal" data-delay="2">
       <div class="chart-card">
         <div class="chart-top">
-          <b>Next 5 days · Zone A</b>
+          <b>Next 5 days · Zone 1</b>
           <div class="seg" id="scen"><button class="on" data-s="dry">Dry week</button><button data-s="rainy">Rainy week</button></div>
         </div>
         <div class="chart" id="chart"></div>
@@ -304,11 +305,10 @@
                 <div class="app-status"><span><span class="led on"></span><span class="t" data-en="Controller online" data-bn="কন্ট্রোলার অনলাইন">Controller online</span></span><span>Wi-Fi</span></div></div>
               <div class="app-body">
                 <div class="app-card"><b class="t" data-en="Soil moisture" data-bn="মাটির আর্দ্রতা">Soil moisture</b>
-                  <div style="margin-top:8px"><div class="row"><span class="t" data-en="Zone A" data-bn="জোন ক">Zone A</span><b class="t" data-en="33%" data-bn="৩৩%">33%</b></div><div class="mbar"><i style="width:66%"></i></div></div>
-                  <div style="margin-top:8px"><div class="row"><span class="t" data-en="Zone B" data-bn="জোন খ">Zone B</span><b class="t" data-en="27%" data-bn="২৭%">27%</b></div><div class="mbar"><i style="width:54%"></i></div></div>
-                  <div style="margin-top:8px"><div class="row"><span class="t" data-en="Zone C" data-bn="জোন গ">Zone C</span><b class="t" data-en="30%" data-bn="৩০%">30%</b></div><div class="mbar"><i style="width:60%"></i></div></div>
+                  <div style="margin-top:8px"><div class="row"><span class="t" data-en="Zone 1 · top" data-bn="জোন ১ · উপরের ঢাল">Zone 1 · top</span><b class="t" data-en="33%" data-bn="৩৩%">33%</b></div><div class="mbar"><i style="width:66%"></i></div></div>
+                  <div style="margin-top:8px"><div class="row"><span class="t" data-en="Zone 2 · bottom" data-bn="জোন ২ · নিচের ঢাল">Zone 2 · bottom</span><b class="t" data-en="27%" data-bn="২৭%">27%</b></div><div class="mbar"><i style="width:54%"></i></div></div>
                 </div>
-                <div class="app-card"><div class="row"><span class="t" data-en="Next irrigation" data-bn="পরবর্তী সেচ">Next irrigation</span><b class="t" data-en="Zone B · 2 min" data-bn="জোন খ · ২ মিনিট">Zone B · 2 min</b></div></div>
+                <div class="app-card"><div class="row"><span class="t" data-en="Next irrigation" data-bn="পরবর্তী সেচ">Next irrigation</span><b class="t" data-en="Zone 2 · 2 min" data-bn="জোন ২ · ২ মিনিট">Zone 2 · 2 min</b></div></div>
                 <div class="app-card"><div class="row"><span class="t" data-en="Water used today" data-bn="আজ ব্যবহৃত পানি">Water used today</span><b class="t" data-en="6.4 L" data-bn="৬.৪ লিটার">6.4 L</b></div></div>
               </div>
             </div>
@@ -335,9 +335,9 @@
               <div class="app-top"><small class="t" data-en="Alerts" data-bn="সতর্কতা">Alerts</small><h4 class="t" data-en="Today" data-bn="আজ">Today</h4>
                 <div class="app-status"><span class="t" data-en="4 new updates" data-bn="৪টি নতুন আপডেট">4 new updates</span></div></div>
               <div class="app-body">
-                <div class="app-card alert"><span class="ai" style="background:#dcfce7;color:#15803d"><svg><use href="#i-check"/></svg></span><div><b class="t" data-en="Zone B watered — 1.9 L" data-bn="জোন খ-তে সেচ — ১.৯ লিটার">Zone B watered — 1.9 L</b><small class="t" data-en="10:42 AM" data-bn="সকাল ১০:৪২">10:42 AM</small></div></div>
+                <div class="app-card alert"><span class="ai" style="background:#dcfce7;color:#15803d"><svg><use href="#i-check"/></svg></span><div><b class="t" data-en="Zone 2 watered — 1.9 L" data-bn="জোন ২-এ সেচ — ১.৯ লিটার">Zone 2 watered — 1.9 L</b><small class="t" data-en="10:42 AM" data-bn="সকাল ১০:৪২">10:42 AM</small></div></div>
                 <div class="app-card alert"><span class="ai" style="background:#e0f2fe;color:#0284c7"><svg><use href="#i-rain"/></svg></span><div><b class="t" data-en="Rain expected — irrigation skipped" data-bn="বৃষ্টির সম্ভাবনা — সেচ বন্ধ">Rain expected — irrigation skipped</b><small class="t" data-en="8:00 AM" data-bn="সকাল ৮:০০">8:00 AM</small></div></div>
-                <div class="app-card alert"><span class="ai" style="background:#fef3c7;color:#b45309"><svg><use href="#i-alert"/></svg></span><div><b class="t" data-en="Zone C below 30% moisture" data-bn="জোন গ-তে আর্দ্রতা ৩০%-এর নিচে">Zone C below 30% moisture</b><small class="t" data-en="Yesterday" data-bn="গতকাল">Yesterday</small></div></div>
+                <div class="app-card alert"><span class="ai" style="background:#fef3c7;color:#b45309"><svg><use href="#i-alert"/></svg></span><div><b class="t" data-en="Zone 1 below 30% moisture" data-bn="জোন ১-এ আর্দ্রতা ৩০%-এর নিচে">Zone 1 below 30% moisture</b><small class="t" data-en="Yesterday" data-bn="গতকাল">Yesterday</small></div></div>
                 <div class="app-card alert"><span class="ai" style="background:#ccfbf1;color:#0f766e"><svg><use href="#i-spark"/></svg></span><div><b class="t" data-en="Forecast plan updated" data-bn="পূর্বাভাস পরিকল্পনা হালনাগাদ">Forecast plan updated</b><small class="t" data-en="Yesterday" data-bn="গতকাল">Yesterday</small></div></div>
               </div>
             </div>
@@ -351,6 +351,75 @@
         <div class="show-item reveal" data-delay="2"><h4><svg><use href="#i-cloud"/></svg>Weather built in</h4><p>Live forecast for your field's location, used for rain-skip and planning.</p></div>
         <div class="show-item reveal" data-delay="3"><h4><svg><use href="#i-db"/></svg>Always in sync</h4><p>Readings sync through the cloud, so the app shows the latest from your field.</p></div>
       </div>
+    </div>
+
+    <div class="real-app reveal">
+      <div class="real-shots">
+        <figure><img src="img/app-home.png" alt="Real HydroSense app home screen in Bangla, showing the rain-skip and zone 1 at 32.5% moisture" loading="lazy" width="520" height="1099"></figure>
+        <figure><img src="img/app-weather.png" alt="Real HydroSense app weather screen in Bangla, showing the 24-hour forecast and the rain-skip notice" loading="lazy" width="520" height="1099"></figure>
+      </div>
+      <div>
+        <span class="kicker">From the real app</span>
+        <h3>Linked to the prototype, live</h3>
+        <p>Screenshots taken on 12 December 2026 with the prototype reporting over Wi-Fi. The controller was online, zone 1 read 32.5% moisture, and the app showed why it was not watering: the forecast had 5 mm of rain in the next 12 hours, so the controller skipped irrigation.</p>
+        <ul class="ticks">
+          <li><svg><use href="#i-check"/></svg>Every screen in <span class="bn">বাংলা</span> or English</li>
+          <li><svg><use href="#i-check"/></svg>Live moisture, pump state and alarms for each zone</li>
+          <li><svg><use href="#i-check"/></svg>The app only requests — the ESP32 decides</li>
+        </ul>
+        <p class="footnote" style="text-align:left">System check, not a field trial.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROTOTYPE ================= -->
+<section class="section" id="prototype">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="kicker reveal">The prototype</span>
+      <h2 class="reveal" data-delay="1">Built, wired and running</h2>
+      <p class="reveal" data-delay="2">A 30 × 20 inch paddy field with two zones: one drip line of ten pressure-compensating emitters per zone, each with its own valve, flow sensor and soil probe — powered by a 50 W solar panel.</p>
+    </div>
+    <div class="gallery proto-gallery">
+      <figure class="reveal" tabindex="0"><img src="img/proto-field.jpg" alt="The prototype paddy field: a soil-filled tub with two green drip lines and red emitters, soil probes in the soil" loading="lazy"><figcaption>The prototype paddy field — two drip lines, three soil probes</figcaption></figure>
+      <figure class="reveal" data-delay="1" tabindex="0"><img src="img/proto-system.jpg" alt="The whole system with the 50 W solar panel in front of the controller board, pump and water bucket" loading="lazy"><figcaption>The whole system with its 50 W solar panel</figcaption></figure>
+      <figure class="reveal" data-delay="1" tabindex="0"><img src="img/proto-valve.jpg" alt="A solenoid valve followed by a YF-S201 flow sensor on the inlet of a drip line" loading="lazy"><figcaption>Each zone: its own valve, then its own flow sensor</figcaption></figure>
+      <figure class="reveal" data-delay="2" tabindex="0"><img src="img/proto-controller.jpg" alt="Controller board with the ESP32 on a breadboard, relay boards, LCD, charge controller and battery" loading="lazy"><figcaption>ESP32 controller board, relays and LCD</figcaption></figure>
+      <figure class="reveal" data-delay="3" tabindex="0"><img src="img/proto-power.jpg" alt="Solar charge controller showing 13.0 V beside the 12 V battery" loading="lazy"><figcaption>Solar charge controller and 12 V battery</figcaption></figure>
+    </div>
+    <div class="timeline">
+      <div class="tl-item done reveal"><span class="tl-dot"></span><small>Nov 2026</small><h4>Rev E design frozen</h4><p>A 4G pocket router replaces the SIM800L, so the ESP32 reaches the cloud over encrypted TLS.</p></div>
+      <div class="tl-item done reveal" data-delay="1"><span class="tl-dot"></span><small>5 Dec 2026</small><h4>First bench readings</h4><p>Supply rails and pump gate drive within 1.5% of the circuit simulation; pump and valve coils within 5%. One soil probe did not respond.</p></div>
+      <div class="tl-item done reveal" data-delay="2"><span class="tl-dot"></span><small>12 Dec 2026</small><h4>System check</h4><p>Controller online with firmware Rev E 1.2.1, readings reaching the app, rain-skip active on a 5 mm forecast, push button working.</p></div>
+      <div class="tl-item reveal" data-delay="3"><span class="tl-dot"></span><small>Next</small><h4>A logged month in the field</h4><p>Rain, water used, pulses, probe readings and battery charge, compared day by day with the model.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RESULTS ================= -->
+<section class="section dark" id="results">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker reveal">Results</span>
+      <h2 class="reveal" data-delay="1">What the numbers say so far</h2>
+      <p class="reveal" data-delay="2">The water results below are <b>simulated</b>: a MATLAB/Simulink model re-run in Python, plus the real ESP32 firmware run against the same model. The bench readings are <b>measured</b>. A field trial comes next.</p>
+    </div>
+    <div class="kpis">
+      <div class="kpi reveal"><b>47% → 5%</b><span>emitter flow spread over 8 m of height, with pressure-compensating emitters</span><em>simulated</em></div>
+      <div class="kpi reveal" data-delay="1"><b>22% less</b><span>water than a 30-minute timer sized to the crop, over 30 days</span><em>simulated</em></div>
+      <div class="kpi reveal" data-delay="2"><b>13% → 2.8%</b><span>of the water lost to runoff and drainage</span><em>simulated</em></div>
+      <div class="kpi reveal" data-delay="3"><b>±5%</b><span>all seven accepted bench readings against their predicted values</span><em class="m">measured</em></div>
+    </div>
+    <div class="charts">
+      <figure class="reveal"><img src="img/chart-water.png" alt="Bar chart: water applied in 30 days. HydroSense 476 L with almost no losses; timers of 20, 30, 45 and 60 minutes use 404, 606, 909 and 1212 L, with large runoff and drainage losses for the longer timers" loading="lazy"><figcaption>Water over 30 days: 22% less than the 30-minute timer; the 20-minute timer leaves the crop short of water. <i>Simulated.</i></figcaption></figure>
+      <figure class="reveal" data-delay="1"><img src="img/chart-emitters.png" alt="Bar chart: emitter discharge in zone 1 and zone 2. Ordinary emitters give 1.41 and 2.28 L/h; pressure-compensating emitters give 1.93 and 2.03 L/h" loading="lazy"><figcaption>Emitter flow per zone: pressure-compensating emitters keep both zones near 2 L/h. <i>Simulated.</i></figcaption></figure>
+      <figure class="reveal"><img src="img/chart-week.png" alt="Line chart: soil moisture in both zones over a dry week, staying between the start level 0.300 and the stop level 0.345" loading="lazy"><figcaption>Soil moisture over a dry week: both zones stay inside the 0.300–0.345 band. <i>Simulated.</i></figcaption></figure>
+      <figure class="reveal" data-delay="1"><img src="img/chart-bench.png" alt="Bar chart: seven bench readings, measured minus predicted, all between −4.9% and +5.0%" loading="lazy"><figcaption>First bench readings, 5 December 2026: every accepted reading within ±5% of its predicted value. <i>Measured.</i></figcaption></figure>
+    </div>
+    <div class="poster-cta reveal">
+      <div><h4>Project poster</h4><p>The full story on one page — problem, method, results and the prototype (36 × 48 in, PDF).</p></div>
+      <a class="btn btn-primary" href="HydroSense_Poster_Group11.pdf" target="_blank" rel="noopener"><svg><use href="#i-download"/></svg>Open the poster</a>
     </div>
   </div>
 </section>
@@ -368,30 +437,30 @@
 <section class="section" id="hardware">
   <div class="wrap">
     <div class="hw-photo reveal">
-      <img src="https://images.unsplash.com/photo-1517420704952-d9f39e95b43e?auto=format&fit=crop&w=1800&q=70" alt="Electronics prototyping bench with circuit boards and a multimeter" loading="lazy">
+      <img src="img/proto-controller.jpg" alt="The HydroSense controller board: ESP32, relay boards, LCD, solar charge controller and battery" loading="lazy">
       <div class="txt"><span class="kicker" style="color:var(--leaf-2)">Hardware</span><h3>Built on affordable, repairable hardware</h3><p>An ESP32 microcontroller, precise sensors and a 12 V pump — tap any part below to see what it does.</p></div>
     </div>
 
     <div class="arch">
       <div class="arch-col">
         <h5>Inputs</h5>
-        <button class="node reveal" data-n="probe"><span class="ni"><svg><use href="#i-probe"/></svg></span><span>Soil moisture probes<small>Capacitive · ×3</small></span></button>
-        <button class="node reveal" data-delay="1" data-n="flow"><span class="ni"><svg><use href="#i-flow"/></svg></span><span>Flow sensors<small>Hall-effect · ×3</small></span></button>
+        <button class="node reveal" data-n="probe"><span class="ni"><svg><use href="#i-probe"/></svg></span><span>Soil moisture probes<small>Capacitive · ×3 (2 zones + mid-slope)</small></span></button>
+        <button class="node reveal" data-delay="1" data-n="flow"><span class="ni"><svg><use href="#i-flow"/></svg></span><span>Flow sensors<small>YF-S201 Hall-effect · ×2</small></span></button>
         <button class="node reveal" data-delay="2" data-n="dht"><span class="ni"><svg><use href="#i-thermo"/></svg></span><span>Temperature &amp; humidity<small>DHT22 · ×1</small></span></button>
         <button class="node reveal" data-delay="3" data-n="btn"><span class="ni"><svg><use href="#i-power"/></svg></span><span>Manual override<small>Push button</small></span></button>
-        <button class="node reveal" data-delay="4" data-n="solar"><span class="ni"><svg><use href="#i-sun"/></svg></span><span>Solar supply<small>Off-grid power</small></span></button>
+        <button class="node reveal" data-delay="4" data-n="solar"><span class="ni"><svg><use href="#i-sun"/></svg></span><span>Solar supply<small>50 W panel · 12 V battery</small></span></button>
       </div>
       <div class="brain reveal" data-delay="1">
         <div class="flow-line"></div>
-        <button class="chip on" data-n="esp"><svg width="34" height="34" style="margin-bottom:6px;color:var(--leaf-2)"><use href="#i-chip"/></svg><b>ESP32</b><small>+ ADS1115 16-bit ADC</small><small>60 s control loop</small></button>
+        <button class="chip on" data-n="esp"><svg width="34" height="34" style="margin-bottom:6px;color:var(--leaf-2)"><use href="#i-chip"/></svg><b>ESP32</b><small>+ ADS1115 16-bit ADC</small><small>60 s loop · firmware Rev E 1.2.1</small></button>
         <div class="flow-line"></div>
       </div>
       <div class="arch-col">
         <h5>Outputs</h5>
         <button class="node reveal" data-n="pump"><span class="ni"><svg><use href="#i-pump"/></svg></span><span>12 V diaphragm pump<small>MOSFET PWM + relay enable</small></span></button>
-        <button class="node reveal" data-delay="1" data-n="valve"><span class="ni"><svg><use href="#i-valve"/></svg></span><span>Zone valves<small>×3 · drip emitters</small></span></button>
+        <button class="node reveal" data-delay="1" data-n="valve"><span class="ni"><svg><use href="#i-valve"/></svg></span><span>Zone valves<small>×2 · 10 PC emitters each</small></span></button>
         <button class="node reveal" data-delay="2" data-n="lcd"><span class="ni"><svg><use href="#i-screen"/></svg></span><span>On-site display<small>LCD status screen</small></span></button>
-        <button class="node reveal" data-delay="3" data-n="gsm"><span class="ni"><svg><use href="#i-signal"/></svg></span><span>GSM module<small>Cellular link · in testing</small></span></button>
+        <button class="node reveal" data-delay="3" data-n="gsm"><span class="ni"><svg><use href="#i-signal"/></svg></span><span>4G pocket router<small>Wi-Fi to the ESP32 · TLS to the cloud</small></span></button>
       </div>
     </div>
     <div class="cloud-row">
@@ -472,7 +541,8 @@
       <details class="reveal"><summary>Does it need internet to water my crops?</summary><p>No. The ESP32 controller makes every watering decision on its own. The internet adds weather forecasts, cloud sync and the app — helpful, but never required for safe operation.</p></details>
       <details class="reveal"><summary>Why is the app an APK instead of on the Play Store?</summary><p>HydroSense is a university project, so we share the app directly from this page. The first time you install, Android will ask you to allow installs from your browser.</p></details>
       <details class="reveal"><summary>Is the source code available?</summary><p>No. This website introduces the project and its features. The source code is kept private.</p></details>
-      <details class="reveal"><summary>Is the 71% water saving measured in a real field?</summary><p>Not yet. That figure comes from FAO-56 simulation runs. Bench and field tests are in progress, and measured results will be shared here when they're ready.</p></details>
+      <details class="reveal"><summary>Is the 22% water saving measured in a real field?</summary><p>Not yet. It comes from a 30-day simulation of the two-zone design — the model and the real ESP32 firmware run against it — compared with a 30-minute timer sized to the crop’s demand. Earlier versions of this page quoted 71% against a more generous fixed timer; 22% is the fairer comparison. The prototype is built, its first bench readings matched the design within 5%, and a logged month on the prototype paddy field is next.</p></details>
+      <details class="reveal"><summary>How does the controller reach the internet?</summary><p>Through a small 4G pocket router powered from the controller’s 5 V rail. The ESP32 joins its Wi-Fi and talks to Firebase and the weather service over encrypted TLS. If the link drops, irrigation carries on with the controller’s own readings.</p></details>
       <details class="reveal"><summary>Does it work on iPhone?</summary><p>The APK is for Android phones only.</p></details>
     </div>
   </div>
@@ -492,6 +562,7 @@
         <p class="sup-uni">American International University - Bangladesh (AIUB)</p>
       </div>
     </div>
+    <figure class="team-photo reveal"><img src="img/team-group.jpg" alt="Group 11 with their supervisor at AIUB" loading="lazy" width="1400" height="1077"><figcaption>Group 11 with our supervisor</figcaption></figure>
     <div class="team">
       <div class="member lead reveal"><div class="avatar photo"><img src="bahesty.jpg" alt="Bahesty Monfared" loading="lazy" width="400" height="400"></div><h4>Bahesty Monfared</h4><small>Team Leader, App Developer, System Designer</small></div>
       <div class="member reveal" data-delay="1"><div class="avatar">SP</div><h4>Sufi MD Fardin Priyo</h4><small>Team member</small></div>
@@ -514,13 +585,13 @@
         <a href="mailto:bahestymonfared@gmail.com"><svg width="16" height="16" style="vertical-align:-3px;margin-right:4px"><use href="#i-mail"/></svg>Contact</a>
       </div>
     </div>
-    <div class="copy"><span>© <span id="yr">2026</span> HydroSense · Group 11, Department of EEE, American International University–Bangladesh</span><span>Photos: Unsplash</span></div>
+    <div class="copy"><span>© <span id="yr">2026</span> HydroSense · Group 11, Department of EEE, American International University–Bangladesh</span><span>Prototype photos: Group 11 · Other photos: Unsplash</span></div>
   </div>
 </footer>
 
 <button id="toTop" aria-label="Back to top"><svg><use href="#i-up"/></svg></button>
 <div class="lightbox" id="lightbox" role="dialog" aria-label="Photo viewer"><img alt=""><p></p></div>
 
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
